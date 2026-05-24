@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Devoir en cours — 3APIC</title>
+<link rel="stylesheet" href="/css/main.css">
+<link rel="stylesheet" href="/css/student.css">
+</head>
+<body>
+
+<header class="exam-header">
+  <div class="exam-header-inner">
+    <div class="student-info">
+      <div><strong id="student-name">—</strong></div>
+      <div class="text-soft" style="font-size: 0.8rem;"><span id="student-class">—</span></div>
+    </div>
+    <div class="timer" id="timer">
+      <span>⏱</span>
+      <span id="timer-display">--:--</span>
+    </div>
+    <div id="connection-status" class="badge badge-success">● En ligne</div>
+  </div>
+</header>
+
+<div class="exam-layout">
+  <!-- Contenu principal du devoir -->
+  <main id="exam-content">
+    <div class="text-center" style="padding: 4rem 0;">
+      <div class="pulse">Chargement du devoir...</div>
+    </div>
+  </main>
+
+  <!-- Sidebar avec progression -->
+  <aside class="exam-sidebar">
+    <div class="sidebar-card">
+      <div class="sidebar-title">📊 Progression</div>
+      <div id="progress-text" class="text-soft" style="font-size: 0.85rem; margin-bottom: 0.75rem;">
+        0 / 0 questions répondues
+      </div>
+      <div id="progress-grid" class="progress-grid"></div>
+      <div id="save-status" class="save-status">
+        <div class="dot"></div>
+        <span>Sauvegardé</span>
+      </div>
+    </div>
+
+    <div class="sidebar-card">
+      <div class="sidebar-title">📋 Exercices</div>
+      <div id="exercice-nav" style="font-size: 0.85rem;"></div>
+    </div>
+
+    <button class="btn btn-primary btn-block" onclick="confirmSubmit()">
+      ✓ Soumettre le devoir
+    </button>
+  </aside>
+</div>
+
+<!-- Modal de confirmation de soumission -->
+<div id="modal-submit" class="modal-backdrop hidden">
+  <div class="modal">
+    <div class="modal-title">Soumettre votre devoir ?</div>
+    <p id="modal-submit-text" class="text-soft">
+      Une fois soumis, vous ne pourrez plus modifier vos réponses.
+    </p>
+    <div id="modal-submit-warning" class="alert alert-warning mt-2 hidden"></div>
+    <div class="modal-actions">
+      <button class="btn btn-secondary" onclick="closeModal('modal-submit')">Annuler</button>
+      <button class="btn btn-primary" id="btn-confirm-submit" onclick="doSubmit()">
+        Confirmer la soumission
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal de résultat -->
+<div id="modal-result" class="modal-backdrop hidden">
+  <div class="modal result-card">
+    <div class="result-emoji">🎉</div>
+    <h2>Devoir soumis avec succès !</h2>
+    <p class="text-soft mt-1" id="result-name">—</p>
+    <div class="result-score" id="result-score">—<small>/—</small></div>
+    <p id="result-message" class="text-soft"></p>
+    <button class="btn btn-primary btn-large mt-3" onclick="exitExam()">
+      Terminer
+    </button>
+  </div>
+</div>
+
+<!-- Modal de temps écoulé -->
+<div id="modal-timeout" class="modal-backdrop hidden">
+  <div class="modal">
+    <div class="modal-title">⏰ Temps écoulé !</div>
+    <p>Le temps imparti pour ce devoir est terminé. Votre devoir va être soumis automatiquement.</p>
+  </div>
+</div>
+
+<footer style="text-align: center; padding: 1rem; color: var(--color-ink-soft); font-size: 0.8rem; border-top: 1px solid var(--color-line); margin-top: 2rem;">
+  طور بكل ❤️ من طرف ذ. مومن
+</footer>
+<script src="/js/api.js"></script>
+<script src="/js/student-exam.js"></script>
+</body>
+</html>
